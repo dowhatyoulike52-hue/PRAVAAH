@@ -1,0 +1,98 @@
+# Routing chains follow the "Typical route" examples in MD_NITK.md wherever
+# one is given (student event, establishment/leave, hostel). Where the doc
+# doesn't give a worked example for our five kept features, the chain uses
+# the closest matching real desk from the NITK Functional Desk Master.
+workflows:
+  - id: event_permission
+    label: "Event / Activity Permission"
+    deadline_field: event_date
+    desks:
+      - { desk: faculty_advisor,      applies_when: always,           order: 1 }
+      - { desk: ar_accounts,          applies_when: "budget > 0",     order: 2 }
+      - { desk: pic_clubs_events,     applies_when: always,           order: 3 }
+      - { desk: pic_safety_security,  applies_when: "external_guests or end_time > '20:00'", order: 4 }
+      - { desk: dean_student_welfare, applies_when: always,           order: 5 }
+    follow_up:
+      trigger: event_date + 2 days
+      workflow: post_event_report
+      prefill_from: parent
+
+  - id: post_event_report
+    label: "Post-Event Report & Settlement"
+    desks:
+      - { desk: faculty_advisor, applies_when: always, order: 1 }
+      - { desk: ar_accounts,     applies_when: always, order: 2 }
+
+  - id: informal_event
+    label: "Informal Student Event"
+    deadline_field: event_date
+    # Student-to-student only — no desk needs to sign off. Submitting one
+    # broadcasts it straight to every student (see events/service.py).
+    desks: []
+
+  - id: leave_application
+    label: "Leave Application"
+    desks:
+      - { desk: faculty_advisor,   applies_when: always,      order: 1 }
+      - { desk: hod,               applies_when: "days > 3",  order: 2 }
+      - { desk: ar_establishment,  applies_when: "days > 7",  order: 3 }
+
+  - id: club_activity
+    label: "Club Activity Submission"
+    desks:
+      - { desk: faculty_advisor,  applies_when: always,       order: 1 }
+      - { desk: ar_accounts,      applies_when: "budget > 0", order: 2 }
+      - { desk: pic_clubs_events, applies_when: always,       order: 3 }
+
+  - id: internal_request
+    label: "Internal Administrative Request"
+    # Desk-to-desk, not student-facing. The requesting desk picks the
+    # target directly (see administration/internal_requests/service.py) —
+    # deliberately bypasses AI classification, same as the ragging bypass
+    # in routing/service.py, since the sender already knows who they're
+    # asking.
+    desks: []
+
+  - id: hostel_complaint
+    label: "Hostel Complaint"
+    desks:
+      - { desk: ar_hostels,           applies_when: always,               order: 1 }
+      - { desk: dean_student_welfare, applies_when: "severity == 'high'", order: 2 }
+    asks_for:
+      - { key: room, label: "which room or block this is about" }
+
+  - id: general_query
+    label: "General Query / Information Request"
+    # Not a fixed desk chain — a question ("how do I join the club?", "what
+    # are the eligibility criteria?") has no logistics to review, so it
+    # skips the desk checklist entirely and goes straight to the single
+    # best-matching desk (see routing/classifier.py: classify_query_desk).
+    desks: []
+
+  - id: academic_matter
+    label: "Academic Matter / Grievance"
+    # A course/faculty/curriculum issue — "change our physics faculty",
+    # "request a recheck", "credit transfer" — needs which batch and course
+    # it concerns, not venue/budget/sponsor. Assistant Registrar processes
+    # it; Dean Academic is the one who can actually act on faculty/curriculum
+    # matters, so both always weigh in rather than stopping at admin.
+    desks:
+      - { desk: ar_academic,   applies_when: always, order: 1 }
+      - { desk: dean_academic, applies_when: always, order: 2 }
+    asks_for:
+      - { key: batch,  label: "which batch/section this concerns" }
+      - { key: course, label: "the course or subject" }
+
+  - id: incident_report
+    label: "Campus Safety / Hazard Incident Report"
+    # A hazard, danger, or safety/security incident — an animal sighting,
+    # fire, injury, suspicious person, structural or electrical hazard.
+    # Not a question (general_query) and not an event — it needs a prompt
+    # response, so it goes straight to the safety desk. Nobody can respond
+    # to "there's a snake somewhere" — where and when are the two things
+    # that actually make a report actionable.
+    desks:
+      - { desk: pic_safety_security, applies_when: always, order: 1 }
+    asks_for:
+      - { key: location, label: "where on campus this happened" }
+      - { key: incident_time, label: "around what time this happened" }

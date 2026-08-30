@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} — PRAVAAH admin{% endblock %}
+{% block content %}
+<a href="/admin/inbox" class="text-sm" style="color:var(--muted)">&larr; Inbox</a>
+<div class="flex items-center gap-3 mt-2 mb-1">
+  <h1 class="font-display text-2xl font-semibold" style="color:var(--ink)">{{ p.title }}</h1>
+  <span class="badge badge-{{ p.state }}">{{ p.state }}</span>
+</div>
+<p class="text-sm mb-6" style="color:var(--muted)">Submitted by {{ p.created_by }}</p>
+
+<div class="grid grid-cols-2 gap-6">
+  <div class="card p-5">
+    <h2 class="card-head mb-3">Payload</h2>
+    <dl class="text-sm space-y-2">
+      {% for k, v in p.payload.items() %}
+      {% if v and k != "extra" %}<div class="flex justify-between gap-4"><dt style="color:var(--muted)">{{ k }}</dt><dd class="text-right">{{ v }}</dd></div>{% endif %}
+      {% endfor %}
+      {% for k, v in p.payload.get("extra", {}).items() if k != "raw_request" %}
+      <div class="flex justify-between gap-4"><dt style="color:var(--muted)">{{ k }}</dt><dd class="text-right">{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% if p.payload.get("extra", {}).get("raw_request") and p.payload.get("extra", {}).get("raw_request") != p.payload.get("description") %}
+    <p class="text-xs mt-3 pt-3 border-t" style="color:var(--muted); border-color:var(--card-border)">Student's original message: "{{ p.payload.extra.raw_request }}"</p>
+    {% endif %}
+  </div>
+
+  <div class="card p-5">
+    <h2 class="card-head mb-3">Approval chain</h2>
+    <ol class="space-y-2">
+      {% for s in steps %}
+      <li class="text-sm border-b last:border-0 pb-2" style="border-color:var(--card-border)">
+        <div class="flex items-center justify-between">
+          <span class="font-medium">{{ desk_titles.get(s.desk_id, s.desk_id) }}</span>
+          <span class="badge badge-{{ s.status }}">{{ s.status }}</span>
+        </div>
+        {% if s.reason %}<p class="text-xs mt-1" style="color:{{ 'var(--terracotta-deep)' if s.status == 'REJECTED' else 'var(--muted)' }}">{{ s.reason }}</p>{% endif %}
+        {% if s.desk_id == desk_id and p.current_desk == desk_id %}
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <form method="post" action="/admin/proposals/{{ p.id }}/approve?desk_id={{ desk_id }}" class="space-y-1.5">
+            <textarea name="comment" rows="2" placeholder="Note (optional)…" class="pv-field text-xs"></textarea>
+            <button class="btn btn-approve btn-sm w-full justify-center">Approve</button>
+          </form>
+          <form method="post" action="/admin/proposals/{{ p.id }}/reject?desk_id={{ desk_id }}" class="space-y-1.5">
+            <textarea name="reason" required rows="2" placeholder="Reason…" class="pv-field text-xs"></textarea>
+            <button class="btn btn-reject btn-sm w-full justify-center">Reject</button>
+          </form>
+        </div>
+        <form method="post" action="/admin/proposals/{{ p.id }}/reply?desk_id={{ desk_id }}" class="space-y-1.5 mt-2">
+          <textarea name="message" required rows="3" placeholder="Write a reply to the student — like a normal email…" class="pv-field text-xs"></textarea>
+          <button class="btn btn-info btn-sm w-full justify-center">
+            {% if p.type == "general_query" %}Reply & mark answered{% else %}Reply{% endif %}
+          </button>
+        </form>
+        <form method="post" action="/admin/proposals/{{ p.id }}/forward?desk_id={{ desk_id }}" class="space-y-1.5 mt-2 pt-2 border-t" style="border-color:var(--card-border)">
+          <p class="text-xs" style="color:var(--muted)">Not the right desk for this? Forward it — replies still reach the student directly.</p>
+          <div class="flex items-center gap-1.5">
+            <select name="to_desk" required class="pv-field text-xs">
+              {% for d in all_desks %}{% if d.id != desk_id %}<option value="{{ d.id }}">{{ d.title }}</option>{% endif %}{% endfor %}
+            </select>
+            <input name="note" placeholder="Note (optional)" class="pv-field text-xs">
+            <button class="btn btn-ghost btn-sm shrink-0">Forward</button>
+          </div>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<div class="card p-5 mt-6">
+  <h2 class="card-head mb-3">Attached documents</h2>
+  {% if attachments %}
+  <ul class="text-sm space-y-1">
+    {% for a in attachments %}
+    <li><a href="/uploads/{{ a.stored_path }}" target="_blank" class="hover:underline" style="color:var(--ink-soft)">{{ a.filename }}</a> <span class="text-xs" style="color:var(--muted)">({{ (a.size_bytes / 1024) | round(1) }} KB, from {{ a.uploaded_by }})</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-sm" style="color:var(--muted)">None.</p>
+  {% endif %}
+</div>
+
+<div class="card p-5 mt-6">
+  <h2 class="card-head mb-3">Event history</h2>
+  <ul class="space-y-1 text-sm">
+    {% for e in events %}
+    <li class="flex justify-between" style="color:var(--text)">
+      <span>{{ e.action }}{% if e.detail %} — {{ e.detail }}{% endif %} <span style="color:var(--muted)">({{ e.actor_type }}: {{ e.actor }})</span></span>
+      <span class="text-xs" style="color:var(--muted)">{{ e.timestamp.strftime("%d %b %Y %H:%M") }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

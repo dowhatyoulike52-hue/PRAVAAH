@@ -1,0 +1,242 @@
+/* PRAVAAH design system — warm paper ground, teal serif wordmark, watercolor
+   leaf accent palette. Shared token set; see logo.svg for the mark. */
+
+:root {
+  --paper: #efe6d2;
+  --paper-deep: #e4d7b7;
+  --card: #fbf8f0;
+  --card-border: #e4d8ba;
+  --ink: #16463c;
+  --ink-soft: #3c6a5e;
+  --sage: #6f8f63;
+  --sage-deep: #3f5f45;
+  --terracotta: #c1673c;
+  --terracotta-deep: #9c4f2c;
+  --blush: #dba896;
+  --muted: #7a7264;
+  --text: #2b271f;
+
+  --badge-draft-bg: #e9e2d0;   --badge-draft-fg: #71675a;
+  --badge-pending-bg: #f6d9ae; --badge-pending-fg: #8a5321;
+  --badge-review-bg: #cfe0e8;  --badge-review-fg: #24586b;
+  --badge-approved-bg: #c9e2d3; --badge-approved-fg: #1d5c44;
+  --badge-rejected-bg: #f2c9c2; --badge-rejected-fg: #9c3b2e;
+  --badge-quiet-bg: #e6d3e0;   --badge-quiet-fg: #6b3a5c;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(43, 39, 31, .05), 0 10px 28px -16px rgba(43, 39, 31, .22);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--text);
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+}
+
+/* Soft corner blooms, echoing the mark's leaf cluster without repeating it */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 46vw;
+  height: 46vw;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .16;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  top: -18vw; left: -14vw;
+  background: radial-gradient(circle, var(--sage), transparent 70%);
+}
+body::after {
+  bottom: -20vw; right: -16vw;
+  background: radial-gradient(circle, var(--terracotta), transparent 70%);
+}
+body > * { position: relative; z-index: 1; }
+
+.font-display { font-family: 'Fraunces', ui-serif, Georgia, serif; }
+
+/* ---------- Nav ---------- */
+.pv-nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--card-border);
+}
+.pv-wordmark {
+  font-family: 'Fraunces', ui-serif, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.pv-role-tag {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  background: #e4ecdf;
+  border-radius: var(--radius-pill);
+  padding: .15rem .55rem;
+}
+.pv-nav a.pv-link {
+  color: var(--ink-soft);
+  font-size: .875rem;
+  font-weight: 500;
+  padding-bottom: .2rem;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.pv-nav a.pv-link:hover { color: var(--ink); border-color: var(--terracotta); }
+.pv-nav a.pv-link.active { color: var(--ink); border-color: var(--terracotta); }
+
+.pv-pill-input,
+.pv-pill-select {
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  font-size: .8rem;
+  padding: .4rem .9rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.card-head {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: .85rem;
+  padding: .6rem 1.35rem;
+  transition: background-color .15s, box-shadow .15s, transform .1s;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--ink); color: #fdf8ee; }
+.btn-primary:hover { background: var(--ink-soft); }
+.btn-accent { background: var(--terracotta); color: #fdf8ee; }
+.btn-accent:hover { background: var(--terracotta-deep); }
+.btn-ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--card-border); }
+.btn-ghost:hover { background: var(--paper-deep); }
+.btn-approve { background: var(--sage-deep); color: #fdf8ee; }
+.btn-approve:hover { background: #2f4a35; }
+.btn-reject { background: var(--terracotta-deep); color: #fdf8ee; }
+.btn-reject:hover { background: #7c3d20; }
+.btn-info { background: #e4ecdf; color: var(--sage-deep); border: 1px solid #c9dcc0; }
+.btn-info:hover { background: #d7e6cd; }
+.btn-sm { padding: .4rem .9rem; font-size: .75rem; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.badge-DRAFT      { background: var(--badge-draft-bg);     color: var(--badge-draft-fg); }
+.badge-PENDING     { background: var(--badge-pending-bg);   color: var(--badge-pending-fg); }
+.badge-IN_REVIEW   { background: var(--badge-review-bg);    color: var(--badge-review-fg); }
+.badge-APPROVED    { background: var(--badge-approved-bg);  color: var(--badge-approved-fg); }
+.badge-REJECTED    { background: var(--badge-rejected-bg);  color: var(--badge-rejected-fg); }
+.badge-GONE_QUIET  { background: var(--badge-quiet-bg);     color: var(--badge-quiet-fg); }
+
+/* ---------- Forms ---------- */
+.pv-field {
+  width: 100%;
+  border: 1px solid var(--card-border);
+  background: #fffdf7;
+  border-radius: .75rem;
+  padding: .55rem .8rem;
+  font-size: .875rem;
+  color: var(--text);
+}
+.pv-field:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(111, 143, 99, .18);
+}
+label.pv-label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: .3rem;
+  display: block;
+}
+
+/* ---------- Tables ---------- */
+.pv-table thead th {
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: .6rem 1rem;
+}
+.pv-table tbody tr { border-top: 1px solid var(--card-border); }
+.pv-table tbody tr:hover { background: var(--paper); cursor: pointer; }
+.pv-table tbody td { padding: .75rem 1rem; }
+
+/* ---------- Stat tiles ---------- */
+.pv-stat {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+}
+.pv-stat .value {
+  font-family: 'Fraunces', ui-serif, Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.pv-stat .label {
+  font-size: .72rem;
+  color: var(--muted);
+  margin-top: .2rem;
+}
+
+/* ---------- Bars (SPOF / distribution) ---------- */
+.pv-bar-track {
+  background: var(--paper-deep);
+  border-radius: 999px;
+  height: .5rem;
+  overflow: hidden;
+}
+.pv-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sage), var(--terracotta));
+}
+
+/* ---------- Callouts ---------- */
+.pv-callout-approve { background: #e3ede4; border: 1px solid #c9e2d3; color: #1d5c44; }
+.pv-callout-warn { background: #f8ecd6; border: 1px solid #f0d9ac; color: #8a5321; }
+.pv-callout-reject { background: #f8e3df; border: 1px solid #f2c9c2; color: #9c3b2e; }
+.pv-callout {
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  font-size: .875rem;
+}

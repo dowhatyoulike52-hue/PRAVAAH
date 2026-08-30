@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Post Notice — PRAVAAH admin{% endblock %}
+{% block content %}
+<h1 class="font-display text-2xl font-semibold mb-1" style="color:var(--ink)">Post Notice</h1>
+<p class="text-sm mb-6" style="color:var(--muted)">Send an announcement to every student directly — no approval chain, no target proposal.</p>
+
+{% if sent_count is defined %}
+<div class="pv-callout pv-callout-approve mb-6">Sent to {{ sent_count }} student{{ "s" if sent_count != 1 else "" }}.</div>
+{% endif %}
+
+<form method="post" action="/admin/notice" class="card p-6 space-y-5">
+  <div>
+    <label class="pv-label">Message</label>
+    <textarea name="message" rows="6" required class="pv-field"
+      placeholder="e.g. The library will be closed for maintenance this Saturday."></textarea>
+  </div>
+  <button class="btn btn-accent">Send to all students →</button>
+</form>
+{% endblock %}

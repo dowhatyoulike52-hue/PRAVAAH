@@ -1,0 +1,255 @@
+# Derived from the NITK Functional Desk Master (MD_NITK.md). Desk ids,
+# titles and responsibilities are grounded in the real institutional
+# hierarchy; `checks` are the ③ pre-submission checklist items and
+# `sla_days` are hackathon-reasonable estimates, not configured SLAs.
+desks:
+  - id: faculty_advisor
+    title: "Faculty Advisor"
+    responsibilities: >
+      First point of institutional contact for a club/student activity.
+      Confirms a faculty member takes responsibility for the activity.
+    checks:
+      - "A faculty coordinator is named with a department"
+      - "The activity matches the club's stated charter"
+      - "Expected attendance is stated"
+    sla_days: 2
+
+  - id: hod
+    title: "Head of Department (HOD)"
+    responsibilities: >
+      Departmental originating/recommending stage. Reviews department-level
+      matters — leave, course delivery, faculty/staff coordination — before
+      they move to a functional desk. Not automatically the final approver.
+    checks:
+      - "Reason/purpose is stated"
+      - "Department is identified"
+    sla_days: 2
+
+  - id: pic_clubs_events
+    title: "PIC — Technical / Cultural Clubs & Events"
+    responsibilities: >
+      Subject-matter coordination desk for club and student event proposals
+      under Dean, Student Welfare. Confirms event logistics — venue,
+      capacity, timing — are sound before escalation.
+    checks:
+      - "Venue is named and free on the requested date"
+      - "Expected attendance does not exceed venue capacity"
+      - "Setup and teardown / start and end times are stated"
+    sla_days: 2
+
+  - id: pic_safety_security
+    title: "PIC — Safety & Security"
+    responsibilities: >
+      Reviews external entry, crowd safety, and late-night activity for
+      events and infrastructure matters, under Dean, Planning & Development.
+    checks:
+      - "External attendees or vendors are listed with entry times"
+      - "Events past 8 PM state an end time and crowd estimate"
+    sla_days: 1
+
+  - id: ar_accounts
+    title: "Assistant Registrar — Accounts"
+    responsibilities: >
+      Budget, financial scrutiny, bills, payments, expenditure and budget
+      heads. Accounts processing and financial compliance.
+    checks:
+      - "Budget line items sum to the stated total"
+      - "Any external sponsorship names the sponsor and amount"
+      - "No cash transaction exceeds Rs 5000"
+    sla_days: 3
+
+  - id: dy_registrar_finance
+    title: "Deputy Registrar — Finance"
+    responsibilities: >
+      Higher-level financial administration and supervision. Used only when
+      the matter requires financial review above Assistant Registrar level.
+    checks:
+      - "Amount exceeds the Assistant Registrar's processing threshold"
+    sla_days: 3
+
+  - id: ar_establishment
+    title: "Assistant Registrar — Establishment"
+    responsibilities: >
+      Administrative processing for establishment/personnel matters —
+      faculty/staff service records, leave, joining/relieving, recruitment
+      administration.
+    checks:
+      - "Days of leave / service action are within permissible limits"
+      - "Personnel record reference is stated"
+    sla_days: 2
+
+  - id: ar_hostels
+    title: "Assistant Registrar — Hostels"
+    responsibilities: >
+      Hostel administration, allotment, accommodation, mess administration,
+      and coordination with wardens. First point of contact for hostel
+      complaints.
+    checks:
+      - "Room/block is identified"
+      - "Nature of complaint or request is described"
+    sla_days: 1
+
+  - id: ar_purchase
+    title: "Assistant Registrar — Purchase"
+    responsibilities: >
+      Procurement, quotations, tenders, vendor matters, purchase orders,
+      equipment and stores-related processing.
+    checks:
+      - "Item(s) and quantity are specified"
+      - "Estimated cost is stated"
+    sla_days: 3
+
+  - id: superintending_engineer
+    title: "Superintending Engineer"
+    responsibilities: >
+      Technical review and engineering supervision — estimates, technical
+      specifications, civil/electrical/infrastructure projects, inspection.
+    checks:
+      - "A technical specification or scope of work is stated"
+    sla_days: 3
+
+  - id: ar_bw
+    title: "Assistant Registrar — Building & Works"
+    responsibilities: >
+      Administrative processing for construction, civil/electrical works,
+      building maintenance, repairs, and works contracts.
+    checks:
+      - "Location/building is identified"
+      - "Nature of work is described"
+    sla_days: 3
+
+  - id: dean_student_welfare
+    title: "Dean, Student Welfare"
+    responsibilities: >
+      Institutional oversight of student activities, clubs, sports, hostels
+      and messes. Final institutional approval for most student-facing
+      proposals; escalation point for serious hostel matters.
+    checks:
+      - "Event does not clash with an institute-level event"
+    sla_days: 3
+
+  - id: dean_academic
+    title: "Dean, Academic"
+    responsibilities: >
+      Undergraduate/postgraduate academic matters, admissions, curriculum
+      and pedagogy, scholarships, accreditation, learning resources. Final
+      authority on faculty/course changes and other curriculum decisions
+      that Assistant Registrar (Academic) can process but not itself decide.
+    checks:
+      - "The nature of the academic matter is clearly stated"
+    sla_days: 3
+
+  - id: ar_academic
+    title: "Assistant Registrar — Academic"
+    responsibilities: >
+      Administrative processing desk for academic matters — records,
+      admissions/enrolment, academic correspondence and committee processing.
+    checks:
+      - "Which batch/section this concerns is stated"
+      - "The course or subject is named"
+    sla_days: 2
+
+  - id: dean_planning_development
+    title: "Dean, Planning & Development"
+    responsibilities: >
+      Institutional oversight of minor/maintenance works, civil/electrical/
+      water infrastructure, computing and network infrastructure, safety
+      and security systems.
+    checks:
+      - "Infrastructure scope is clearly described"
+    sla_days: 4
+
+  - id: dean_faculty_staff_welfare
+    title: "Dean, Faculty & Staff Welfare"
+    responsibilities: >
+      Faculty and staff welfare, housing, staff training, staff recreation,
+      equal opportunity and health-care matters.
+    checks:
+      - "Welfare category is identified"
+    sla_days: 3
+
+  - id: dean_research_innovation
+    title: "Dean, Research & Innovation"
+    responsibilities: >
+      Sponsored research, consultancy & testing, research facilities,
+      innovation and entrepreneurship proposals.
+    checks:
+      - "Funding source or sponsor is named"
+    sla_days: 4
+
+  - id: dean_alumni_corporate
+    title: "Dean, Alumni & Corporate Relations"
+    responsibilities: >
+      Alumni network, corporate partnerships, MoUs/linkages, institutional
+      communication and external relations.
+    checks:
+      - "External partner/organisation is named"
+    sla_days: 3
+
+  - id: ar_placements
+    title: "Assistant Registrar — Placements"
+    responsibilities: >
+      Placement administration, company recruitment drives, corporate
+      correspondence, training and placement activities.
+    checks:
+      - "Company/organisation is named"
+    sla_days: 2
+
+  - id: audit_officer
+    title: "Audit Officer"
+    responsibilities: >
+      Compliance and financial audit review. A review function, not a
+      normal approval stage — used only when audit observations apply.
+    checks:
+      - "Audit reference or observation is cited"
+    sla_days: 3
+
+  - id: registrar
+    title: "Registrar"
+    responsibilities: >
+      General administration, official correspondence, administrative
+      orders and institutional records. Used when no more specific
+      functional desk applies, or when institutional rules require
+      Registrar-level review.
+    checks:
+      - "Nature of the administrative matter is clearly stated"
+    sla_days: 3
+
+  - id: deputy_director
+    title: "Deputy Director"
+    responsibilities: >
+      Senior institutional coordination and administrative support to the
+      Director. Used only when institutional workflow rules identify
+      Deputy Director involvement.
+    checks:
+      - "Matter is explicitly referred for Deputy Director review"
+    sla_days: 4
+
+  - id: director
+    title: "Director"
+    responsibilities: >
+      Highest executive-level institutional decision-making authority.
+      Routed to only when configured approval rules require Director-level
+      action — not every proposal.
+    checks:
+      - "Matter is explicitly flagged as requiring Director-level approval"
+    sla_days: 5
+
+  - id: anti_ragging_committee
+    title: "Anti-Ragging Committee"
+    responsibilities: >
+      Statutory body for ragging/hazing/harassment complaints. Confidential
+      handling, bypasses normal routing entirely.
+    checks:
+      - "Complaint is routed here without AI involvement"
+    sla_days: 1
+
+  - id: vigilance_officer
+    title: "Chief Vigilance Officer"
+    responsibilities: >
+      Special workflow for suspected irregularities, integrity concerns,
+      procurement irregularities and conflict-of-interest matters. Not part
+      of the normal administrative approval chain.
+    checks:
+      - "Concern is described without speculation"
+    sla_days: 2

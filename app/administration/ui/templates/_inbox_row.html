@@ -1,0 +1,20 @@
+<tr id="row-{{ p.id }}">
+  <td class="px-4 py-3">
+    <a href="/admin/proposals/{{ p.id }}" class="font-medium hover:underline" style="color:var(--text)">{{ p.title }}</a>
+    <div class="text-xs mt-0.5" style="color:var(--muted)">{{ p.type }}</div>
+  </td>
+  <td class="px-4 py-3" style="color:var(--muted)">{{ p.created_by }}</td>
+  <td class="px-4 py-3" style="color:var(--muted)">{{ p.created_at.strftime("%d %b %Y") if p.created_at else "" }}</td>
+  <td class="px-4 py-3">
+    <div class="flex items-center gap-2">
+      <form hx-post="/admin/proposals/{{ p.id }}/approve?desk_id={{ desk_id }}" hx-target="#row-{{ p.id }}" hx-swap="outerHTML" class="flex items-center gap-1">
+        <input name="comment" placeholder="note (optional)" class="pv-field w-32 py-1.5">
+        <button class="btn btn-approve btn-sm">Approve</button>
+      </form>
+      <form hx-post="/admin/proposals/{{ p.id }}/reject?desk_id={{ desk_id }}" hx-target="#row-{{ p.id }}" hx-swap="outerHTML" class="flex items-center gap-1">
+        <input name="reason" required placeholder="reason" class="pv-field w-32 py-1.5">
+        <button class="btn btn-reject btn-sm">Reject</button>
+      </form>
+    </div>
+  </td>
+</tr>

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Edit — {{ p.title }}{% endblock %}
+{% block content %}
+<a href="/student/proposals/{{ p.id }}/review" class="text-sm" style="color:var(--muted)">&larr; Back to review</a>
+<h1 class="font-display text-2xl font-semibold mt-2 mb-6" style="color:var(--ink)">Edit Proposal</h1>
+
+<form method="post" action="/student/proposals/{{ p.id }}/edit" class="card p-6 space-y-4">
+  <div>
+    <label class="pv-label">Title</label>
+    <input name="title" value="{{ p.payload.title or '' }}" class="pv-field">
+  </div>
+  <div>
+    <label class="pv-label">Description</label>
+    <input name="description" value="{{ p.payload.description or '' }}" class="pv-field">
+  </div>
+
+  {% if p.type == "leave_application" %}
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="pv-label">Days of leave</label>
+      <input type="number" name="days" value="{{ p.payload.extra.days or 0 }}" class="pv-field">
+    </div>
+  </div>
+
+  {% elif p.type == "hostel_complaint" %}
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="pv-label">Room / block</label>
+      <input name="room" value="{{ p.payload.extra.room or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Severity</label>
+      <select name="severity" class="pv-field">
+        {% set sev = p.payload.extra.severity or 'low' %}
+        <option value="low" {% if sev == 'low' %}selected{% endif %}>Low — comfort/preference</option>
+        <option value="high" {% if sev == 'high' %}selected{% endif %}>High — safety/conduct/harassment</option>
+      </select>
+    </div>
+  </div>
+
+  {% elif p.type == "academic_matter" %}
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="pv-label">Batch / section</label>
+      <input name="batch" value="{{ p.payload.extra.batch or '' }}" class="pv-field" placeholder="e.g. 2024 batch, 3rd year">
+    </div>
+    <div>
+      <label class="pv-label">Course / subject</label>
+      <input name="course" value="{{ p.payload.extra.course or '' }}" class="pv-field" placeholder="e.g. Physics">
+    </div>
+    <div class="col-span-2">
+      <label class="pv-label">Faculty concerned (if known)</label>
+      <input name="current_faculty" value="{{ p.payload.extra.current_faculty or '' }}" class="pv-field" placeholder="Name, if you know it">
+    </div>
+  </div>
+
+  {% elif p.type == "incident_report" %}
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="pv-label">Where on campus</label>
+      <input name="location" value="{{ p.payload.extra.location or '' }}" class="pv-field" placeholder="e.g. near the library entrance">
+    </div>
+    <div>
+      <label class="pv-label">Around what time</label>
+      <input name="incident_time" value="{{ p.payload.extra.incident_time or '' }}" class="pv-field" placeholder="e.g. 14:30, or 'this morning'">
+    </div>
+  </div>
+
+  {% elif p.type == "general_query" %}
+  {# nothing else to ask — title + description already cover a question #}
+
+  {% else %}
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="pv-label">Venue</label>
+      <input name="venue" value="{{ p.payload.venue or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Event date</label>
+      <input type="date" name="event_date" value="{{ p.payload.event_date or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Start time</label>
+      <input type="time" name="start_time" value="{{ p.payload.start_time or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">End time</label>
+      <input type="time" name="end_time" value="{{ p.payload.end_time or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Expected attendance</label>
+      <input type="number" name="attendance" value="{{ p.payload.attendance or 0 }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Total budget (₹)</label>
+      <input type="number" name="budget_total" value="{{ p.payload.budget_total or 0 }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Sponsor name</label>
+      <input name="sponsor_name" value="{{ p.payload.sponsor_name or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Sponsor amount (₹)</label>
+      <input type="number" name="sponsor_amount" value="{{ p.payload.sponsor_amount or 0 }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Faculty coordinator</label>
+      <input name="faculty_coordinator" value="{{ p.payload.faculty_coordinator or '' }}" class="pv-field">
+    </div>
+    <div>
+      <label class="pv-label">Faculty department</label>
+      <input name="faculty_department" value="{{ p.payload.faculty_department or '' }}" class="pv-field">
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <input type="checkbox" name="external_guests" value="true" id="ext" class="rounded" {% if p.payload.external_guests %}checked{% endif %}>
+    <label for="ext" class="text-sm">External guests attending</label>
+  </div>
+  {% endif %}
+
+  <button class="btn btn-accent">Save & Re-check →</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New Proposal — PRAVAAH{% endblock %}
+{% block content %}
+<h1 class="font-display text-2xl font-semibold mb-1" style="color:var(--ink)">New Proposal</h1>
+<p class="text-sm mb-6" style="color:var(--muted)">Just describe what you need — PRAVAAH drafts the full proposal, works out who needs to approve it, and checks it before you submit.</p>
+
+<form method="post" action="/student/new" enctype="multipart/form-data" class="card p-6 space-y-5">
+  <input type="hidden" name="user" value="{{ user }}">
+
+  <div>
+    <label class="pv-label">What is this?</label>
+    <select name="category" id="category" onchange="document.getElementById('header-field').classList.toggle('hidden', this.value !== 'general')"
+      class="pv-field">
+      <option value="general">General — goes through official approval</option>
+      <option value="informal">Informal student event — no approval, just notifies everyone</option>
+    </select>
+  </div>
+
+  <div id="header-field">
+    <label class="pv-label">Give it a header</label>
+    <input type="text" name="header" class="pv-field"
+      placeholder="e.g. Leave Application, Robotics Club Annual Showcase, Hostel Room Complaint">
+    <p class="text-xs mt-1" style="color:var(--muted)">PRAVAAH uses this, plus your description below, to work out which desks need to review it.</p>
+  </div>
+
+  <div>
+    <label class="pv-label">Tell us what you need</label>
+    <textarea name="description" rows="7" required
+      class="pv-field"
+      placeholder="e.g. Robotics Club wants to host an annual tech showcase with external speakers at the Main Auditorium on 2026-09-15, expecting around 300 students. Budget is ₹45,000, sponsored by TechCorp for ₹15,000. Faculty coordinator is Dr. Rao from the Computer Science department. Running from 5pm to 9pm."></textarea>
+    <p class="text-xs mt-1" style="color:var(--muted)">Mention whatever's relevant — venue, date, times, budget, sponsor, faculty coordinator, expected attendance. PRAVAAH pulls out what it can and leaves the rest for you to fill in.</p>
+  </div>
+
+  <div>
+    <label class="pv-label">Attach documents (optional)</label>
+    <input type="file" name="attachments" multiple class="w-full text-sm">
+    <p class="text-xs mt-1" style="color:var(--muted)">Sponsorship letters, medical certificates, quotations — whatever supports this request.</p>
+  </div>
+
+  <button class="btn btn-accent">Generate Proposal →</button>
+</form>
+{% endblock %}

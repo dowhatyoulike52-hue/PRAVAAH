@@ -1,0 +1,5 @@
+{% if count > 0 %}
+<span class="text-xs font-bold rounded-full px-2.5 py-1" style="background:var(--terracotta); color:#fdf8ee">{{ count }} new</span>
+{% else %}
+<span class="text-xs" style="color:var(--muted)">no new notifications</span>
+{% endif %}

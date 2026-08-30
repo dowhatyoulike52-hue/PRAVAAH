@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Update — {{ p.title }}{% endblock %}
+{% block content %}
+<a href="/student/proposals/{{ p.id }}" class="text-sm" style="color:var(--muted)">&larr; Back</a>
+<h1 class="font-display text-2xl font-semibold mt-2 mb-1" style="color:var(--ink)">Update & Resubmit</h1>
+<p class="text-sm mb-6" style="color:var(--muted)">{{ p.title }}</p>
+
+<div class="pv-callout pv-callout-warn mb-6">
+  <p class="text-sm font-semibold mb-1">{{ from_desk_title }} said</p>
+  <p class="text-sm">{{ feedback }}</p>
+</div>
+
+{% if needs %}
+<div class="card p-5 mb-6">
+  <h2 class="card-head mb-3">PRAVAAH thinks you need to add</h2>
+  <ul class="text-sm space-y-1.5" style="color:var(--text)">
+    {% for n in needs %}
+    <li class="flex items-start gap-2">
+      <span style="color:var(--terracotta-deep)">•</span>
+      <span>{{ n }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" action="/student/proposals/{{ p.id }}/revise" class="card p-6 space-y-4">
+  <div>
+    <label class="pv-label">Add the details above</label>
+    <textarea name="additional_info" rows="6" required class="pv-field"
+      placeholder="Write it in your own words — PRAVAAH will fold it into a properly redrafted proposal, not just paste this in as a note."></textarea>
+  </div>
+  <button class="btn btn-accent">Redraft & Resubmit →</button>
+</form>
+{% endblock %}

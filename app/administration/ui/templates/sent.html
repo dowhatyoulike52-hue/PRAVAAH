@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sent — PRAVAAH admin{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-semibold" style="color:var(--ink)">Requests you've sent</h1>
+    <p class="text-sm mt-0.5" style="color:var(--muted)">Internal requests raised by this desk, and where they stand.</p>
+  </div>
+  <a href="/admin/new" class="btn btn-accent">+ New Request</a>
+</div>
+
+<div class="card overflow-hidden">
+  <table class="w-full text-sm pv-table">
+    <thead>
+      <tr>
+        <th>Request</th>
+        <th>Sent</th>
+        <th>State</th>
+        <th>Where</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in sent %}
+      <tr onclick="window.location='/admin/proposals/{{ p.id }}'">
+        <td class="font-medium">{{ p.title }}</td>
+        <td style="color:var(--muted)">{{ p.created_at.strftime("%d %b %Y") if p.created_at else "" }}</td>
+        <td><span class="badge badge-{{ p.state }}">{{ p.state }}</span></td>
+        <td style="color:var(--muted)">
+          {% if p.current_desk %}{{ desk_titles.get(p.current_desk, p.current_desk) }}
+          {% elif p.state == "APPROVED" %}cleared
+          {% else %}—
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="px-4 py-10 text-center" style="color:var(--muted)">Nothing sent yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

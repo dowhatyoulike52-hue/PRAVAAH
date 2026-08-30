@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — PRAVAAH{% endblock %}
+{% block content %}
+{% set pending_n = proposals | selectattr("state", "equalto", "IN_REVIEW") | list | length %}
+{% set approved_n = proposals | selectattr("state", "equalto", "APPROVED") | list | length %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-semibold" style="color:var(--ink)">Hi, {{ user }}</h1>
+    <p class="text-sm mt-0.5" style="color:var(--muted)">Everything you've submitted, and where it stands.</p>
+  </div>
+  <a href="/student/new" class="btn btn-accent">+ New Proposal</a>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mb-6">
+  <div class="pv-stat">
+    <div class="value">{{ proposals | length }}</div>
+    <div class="label">Total proposals</div>
+  </div>
+  <div class="pv-stat">
+    <div class="value">{{ pending_n }}</div>
+    <div class="label">In review</div>
+  </div>
+  <div class="pv-stat">
+    <div class="value">{{ approved_n }}</div>
+    <div class="label">Approved</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-3 gap-6">
+  <div class="col-span-2 card overflow-hidden">
+    <div class="px-5 py-3.5 border-b" style="border-color:var(--card-border)">
+      <span class="card-head">My Proposals</span>
+    </div>
+    {% if proposals %}
+    <table class="w-full text-sm pv-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>State</th>
+          <th>Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in proposals %}
+        <tr onclick="window.location='/student/proposals/{{ p.id }}'">
+          <td class="font-medium">{{ p.title }}</td>
+          <td style="color:var(--muted)">{{ p.type }}</td>
+          <td><span class="badge badge-{{ p.state }}">{{ p.state }}</span></td>
+          <td style="color:var(--muted)">
+            {% if p.current_desk %}{{ p.current_desk }}
+            {% elif p.state == "DRAFT" %}not submitted
+            {% elif p.state == "APPROVED" %}cleared
+            {% else %}with you
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="px-4 py-10 text-center">
+      <img src="/student/static/img/logo-full.jpg" alt="PRAVAAH" class="mx-auto w-40 rounded-lg opacity-90 mb-3">
+      <p class="text-sm" style="color:var(--muted)">No proposals yet. Start one with "New Proposal".</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card overflow-hidden h-fit">
+    <div class="px-5 py-3.5 border-b" style="border-color:var(--card-border)">
+      <span class="card-head">Notifications</span>
+    </div>
+    {% if notifications %}
+    <ul class="divide-y" style="border-color:var(--card-border)">
+      {% for n in notifications %}
+      <li>
+        <a href="/student/notifications/{{ n.id }}/open" class="block px-5 py-3 text-sm transition-colors" style="{{ 'background:#f8ecd6' if not n.read }}">
+          <p class="{{ 'font-semibold' if not n.read }}" style="color:{{ 'var(--text)' if not n.read else 'var(--muted)' }}">{{ n.message }}</p>
+          <p class="text-xs mt-1" style="color:var(--muted)">{{ n.created_at }}</p>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="px-5 py-8 text-center text-sm" style="color:var(--muted)">No notifications yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

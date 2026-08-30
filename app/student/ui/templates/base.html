@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PRAVAAH — Student{% endblock %}</title>
+  <link rel="icon" href="/student/static/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link rel="stylesheet" href="/student/static/css/pravaah.css">
+</head>
+<body class="min-h-screen">
+  <nav class="pv-nav px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-7">
+      <a href="/student/" class="flex items-center gap-2.5">
+        <img src="/student/static/img/logo.svg" alt="PRAVAAH" class="w-9 h-9">
+        <span class="pv-wordmark text-xl">PRAVAAH</span>
+        <span class="pv-role-tag">Student</span>
+      </a>
+      <a href="/student/" class="pv-link">Dashboard</a>
+      <a href="/student/new" class="pv-link">New Proposal</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <div hx-get="/student/notifications/badge?user={{ user }}" hx-trigger="load, every 10s" hx-swap="innerHTML" id="notif-badge"></div>
+      <form method="get" action="/student/switch-user" class="flex items-center gap-2">
+        <input name="user" value="{{ user }}" class="pv-pill-input w-52" placeholder="you@nitk.edu.in">
+        <button class="btn btn-ghost btn-sm">Switch</button>
+      </form>
+    </div>
+  </nav>
+  <main class="max-w-5xl mx-auto px-6 py-8">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

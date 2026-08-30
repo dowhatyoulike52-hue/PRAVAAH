@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}New Request — PRAVAAH admin{% endblock %}
+{% block content %}
+<h1 class="font-display text-2xl font-semibold mb-1" style="color:var(--ink)">New Internal Request</h1>
+<p class="text-sm mb-6" style="color:var(--muted)">Send something to another desk for review.</p>
+
+<form method="post" action="/admin/new" class="card p-6 space-y-5">
+  <div>
+    <label class="pv-label">Send to</label>
+    <select name="target_desk" required class="pv-field">
+      {% for d in all_desks %}
+      {% if d.id != desk_id %}<option value="{{ d.id }}">{{ d.title }}</option>{% endif %}
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label class="pv-label">Header</label>
+    <input type="text" name="header" class="pv-field" placeholder="e.g. Budget sign-off needed for hostel repairs">
+  </div>
+
+  <div>
+    <label class="pv-label">Details</label>
+    <textarea name="description" rows="6" required class="pv-field"
+      placeholder="What do you need from them, and why?"></textarea>
+  </div>
+
+  <button class="btn btn-accent">Send Request →</button>
+</form>
+{% endblock %}

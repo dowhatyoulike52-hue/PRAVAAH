@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Analytics — PRAVAAH admin{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-semibold" style="color:var(--ink)">Analytics</h1>
+    <p class="text-sm mt-0.5" style="color:var(--muted)">Where everything is, where it's stuck, and who's the single point of failure.</p>
+  </div>
+  <form method="post" action="/admin/scheduler/fire-followups">
+    <button class="btn btn-primary">Simulate: event date passed →</button>
+  </form>
+</div>
+{% if followup_result %}
+<div class="pv-callout pv-callout-approve mb-6">{{ followup_result }}</div>
+{% endif %}
+
+<div class="grid grid-cols-2 gap-6">
+  <div class="card p-5">
+    <h2 class="card-head mb-1">⑤ Single points of failure</h2>
+    <p class="text-xs mb-4" style="color:var(--muted)">Appearance rate × median dwell time. High on both = a real bottleneck.</p>
+    <div class="space-y-3">
+      {% for desk_id, rate, dwell in spof_rows %}
+      {% if rate > 0 %}
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="font-medium">{{ desk_titles.get(desk_id, desk_id) }}</span>
+          <span style="color:var(--muted)">{{ "%.0f"|format(rate * 100) }}% · {{ "%.1f"|format(dwell) if dwell is not none else "—" }}d</span>
+        </div>
+        <div class="pv-bar-track"><div class="pv-bar-fill" style="width:{{ (rate * 100) | round(0, 'floor') }}%"></div></div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card p-5">
+    <h2 class="card-head mb-3">Gone quiet (&gt;3 days, nobody's moved it)</h2>
+    {% if gone_quiet_list %}
+    <ul class="space-y-2">
+      {% for p in gone_quiet_list %}
+      <li class="text-sm flex justify-between border-b last:border-0 pb-2" style="border-color:var(--card-border)">
+        <a href="/admin/proposals/{{ p.id }}" class="hover:underline">{{ p.title }}</a>
+        <span style="color:var(--muted)">{{ p.current_desk or "with applicant" }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-sm" style="color:var(--muted)">Nothing's gone quiet right now.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

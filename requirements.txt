@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+jinja2
+python-multipart
+python-dateutil
+pyyaml
+apscheduler
+anthropic

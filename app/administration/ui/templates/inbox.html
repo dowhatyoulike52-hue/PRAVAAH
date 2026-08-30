@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Inbox — {{ desk_title }}{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-semibold" style="color:var(--ink)">{{ desk_title }}</h1>
+    <p class="text-sm mt-0.5" style="color:var(--muted)">{{ queue|length }} proposal(s) waiting on this desk.</p>
+  </div>
+  <input id="queue-filter" type="text" placeholder="Search proposals…" class="pv-pill-input w-56"
+    oninput="document.querySelectorAll('#queue-body tr[id^=row-]').forEach(r => r.style.display = r.innerText.toLowerCase().includes(this.value.toLowerCase()) ? '' : 'none')">
+</div>
+
+<div class="card overflow-hidden">
+  <table class="w-full text-sm pv-table">
+    <thead>
+      <tr>
+        <th>Proposal</th>
+        <th>From</th>
+        <th>Submitted</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="queue-body">
+      {% for p in queue %}
+        {% include "_inbox_row.html" %}
+      {% else %}
+      <tr><td colspan="4" class="px-4 py-10 text-center">
+        <img src="/admin/static/img/logo-full.jpg" alt="PRAVAAH" class="mx-auto w-36 rounded-lg opacity-90 mb-3">
+        <p class="text-sm" style="color:var(--muted)">Queue is empty.</p>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
