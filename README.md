@@ -104,7 +104,7 @@ FastAPI · SQLAlchemy (SQLite) · Pydantic · Jinja2 + HTMX · Tailwind (CDN) ·
 
 Presentation PPT: https://claude.ai/code/artifact/6c4d5dc7-66b5-4385-9641-6358c0db684d
 
-
+Demo Video:- https://drive.google.com/file/d/1gYouDn2H3bmwC6G3esbHAoCjWfFnhWOp/view?usp=drive_link
 
 
 
