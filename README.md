@@ -99,3 +99,22 @@ FastAPI · SQLAlchemy (SQLite) · Pydantic · Jinja2 + HTMX · Tailwind (CDN) ·
 - The mock/CLI fallback paths are pattern-based and cost-bounded stand-ins for a real API key, not a substitute for one in production
 - Gone-quiet proposals are visible on the analytics dashboard but don't yet push a reminder to the desk sitting on them
 - SQLite is the right choice for this write pattern today; a real deployment would move to Postgres for concurrent writes
+
+
+
+Presentation PPT: https://claude.ai/code/artifact/6c4d5dc7-66b5-4385-9641-6358c0db684d
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
